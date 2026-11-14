@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Income Tax Calculator Nepal | S.G.A.S. & Associates</title>
+  <meta name="description" content="Free Nepal personal income tax calculator for salaried individuals and couples.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0d2a5c">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>Income Tax Calculator</h1>
+        <p class="crumbs"><a href="index.html">Home</a> / Tax Calculator</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Personal Income Tax · Nepal</p>
+          <h2 class="section-title">Estimate your annual tax</h2>
+          <p>For resident individuals with employment income. Enter yearly amounts in Nepali Rupees.</p>
+        </div>
+
+        <div class="calc-layout">
+          <form class="form-card" id="taxForm" onsubmit="return false">
+            <div class="form-row">
+              <div class="field">
+                <label for="fy">Fiscal Year (आर्थिक वर्ष)</label>
+                <select id="fy"></select>
+              </div>
+              <div class="field">
+                <label for="status">Assessment Type</label>
+                <select id="status">
+                  <option value="single">Individual (एकल)</option>
+                  <option value="couple">Couple (दम्पती)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="income">Total Annual Income (Salary, allowances, bonus etc.)</label>
+              <input type="number" id="income" min="0" step="1" placeholder="e.g. 1200000" inputmode="numeric">
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="retire">Retirement Contributions</label>
+                <input type="number" id="retire" min="0" placeholder="EPF + CIT + SSF" inputmode="numeric">
+                <small>Allowed up to ⅓ of income or Rs 5,00,000, whichever is lower</small>
+              </div>
+              <div class="field">
+                <label for="life">Life Insurance Premium</label>
+                <input type="number" id="life" min="0" placeholder="0" inputmode="numeric">
+                <small>Max Rs 40,000</small>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="health">Health Insurance Premium</label>
+                <input type="number" id="health" min="0" placeholder="0" inputmode="numeric">
+                <small>Max Rs 20,000</small>
+              </div>
+              <div class="field">
+                <label for="house">Private Building Insurance</label>
+                <input type="number" id="house" min="0" placeholder="0" inputmode="numeric">
+                <small>Max Rs 5,000</small>
+              </div>
+            </div>
+
+            <label class="check"><input type="checkbox" id="ssf"> I contribute to the Social Security Fund (SSF) – 1% social security tax waived</label>
+            <label class="check"><input type="checkbox" id="female"> Female taxpayer with only employment income (10% rebate, individual only)</label>
+
+            <button type="button" class="btn btn-primary" id="calcBtn" style="margin-top:10px">Calculate Tax</button>
+          </form>
+
+          <aside class="result" aria-live="polite">
+            <h3>Your Tax Estimate</h3>
+            <div class="summary-row"><span>Total income</span><span id="rIncome">Rs 0</span></div>
+            <div class="summary-row"><span>Allowed deductions</span><span id="rDed">Rs 0</span></div>
+            <div class="summary-row"><span>Taxable income</span><span id="rTaxable">Rs 0</span></div>
+            <div class="slabs-wrap">
+              <table>
+                <thead><tr><th>Slab</th><th>Rate</th><th>Tax</th></tr></thead>
+                <tbody id="slabRows"><tr><td colspan="3" class="empty">Enter your income to see the breakdown</td></tr></tbody>
+              </table>
+            </div>
+            <div class="summary-row" id="rebateRow" hidden><span>Female rebate (10%)</span><span id="rRebate">- Rs 0</span></div>
+            <div class="summary-row total"><span>Annual tax</span><span id="rTotal">Rs 0</span></div>
+            <div class="summary-row"><span>Monthly (÷12)</span><span id="rMonthly">Rs 0</span></div>
+            <p class="disclaimer" id="fyNote"></p>
+            <p class="disclaimer">*This is an estimate only (अनुमानित गणना). Actual liability depends on your full facts. <a href="contact.html">Contact us</a> for an exact computation.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/site.js"></script>
+  <script>
+    /* =========================================================
+       TAX SLABS – update these when the Finance Act changes.
+       Each slab: [width of slab in Rs, rate]. Last slab width = Infinity.
+       ========================================================= */
+    const TAX_YEARS = {
+      "2083/84": {
+        note: "FY 2083/84 slabs as published after the Budget 2083/84 – please verify with the Finance Act / IRD before relying on them.",
+        single: [[1000000, 0.01], [500000, 0.10], [1000000, 0.20], [1500000, 0.27], [Infinity, 0.29]],
+        couple: [[1000000, 0.01], [500000, 0.10], [1000000, 0.20], [1500000, 0.27], [Infinity, 0.29]]
+      },
+      "2082/83": {
+        note: "FY 2082/83 slabs as per Finance Act 2082.",
+        single: [[500000, 0.01], [200000, 0.10], [300000, 0.20], [1000000, 0.30], [3000000, 0.36], [Infinity, 0.39]],
+        couple: [[600000, 0.01], [200000, 0.10], [300000, 0.20], [900000, 0.30], [3000000, 0.36], [Infinity, 0.39]]
+      }
+    };
+
+    const $ = id => document.getElementById(id);
+    const num = id => Math.max(0, parseFloat($(id).value) || 0);
+    const rs = n => "Rs " + Math.round(n).toLocaleString("en-IN");
+
+    Object.keys(TAX_YEARS).forEach(fy => $("fy").add(new Option(fy, fy)));
+
+    function calculate() {
+      const fy = TAX_YEARS[$("fy").value];
+      const status = $("status").value;
+      const income = num("income");
+
+      const retire = Math.min(num("retire"), income / 3, 500000);
+      const life = Math.min(num("life"), 40000);
+      const health = Math.min(num("health"), 20000);
+      const house = Math.min(num("house"), 5000);
+      const deductions = Math.min(income, retire + life + health + house);
+      const taxable = Math.max(0, income - deductions);
+
+      let remaining = taxable, total = 0, rows = "", lower = 0;
+      for (const [width, rate] of fy[status]) {
+        if (remaining <= 0) break;
+        const portion = Math.min(remaining, width);
+        let tax = portion * rate;
+        const isSST = rate === 0.01 && lower === 0;
+        if (isSST && $("ssf").checked) tax = 0;
+        const upper = width === Infinity ? "above" : rs(lower + width).replace("Rs ", "");
+        const label = width === Infinity ? `Above ${rs(lower)}` : `${rs(lower).replace("Rs ", "")} – ${upper}`;
+        rows += `<tr><td>${label}</td><td>${(rate * 100).toFixed(0)}%${isSST && $("ssf").checked ? " (waived)" : ""}</td><td>${rs(tax)}</td></tr>`;
+        total += tax;
+        remaining -= portion;
+        lower += width;
+      }
+
+      let rebate = 0;
+      const femaleOk = $("female").checked && status === "single";
+      if (femaleOk) rebate = total * 0.10;
+      total -= rebate;
+
+      $("rIncome").textContent = rs(income);
+      $("rDed").textContent = rs(deductions);
+      $("rTaxable").textContent = rs(taxable);
+      $("slabRows").innerHTML = rows || `<tr><td colspan="3" class="empty">No taxable income</td></tr>`;
+      $("rebateRow").hidden = !femaleOk;
+      $("rRebate").textContent = "- " + rs(rebate);
+      $("rTotal").textContent = rs(total);
+      $("rMonthly").textContent = rs(total / 12);
+      $("fyNote").textContent = fy.note;
+    }
+
+    $("calcBtn").addEventListener("click", calculate);
+    document.querySelectorAll("#taxForm input, #taxForm select").forEach(el => el.addEventListener("input", calculate));
+    calculate();
+  </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | S.G.A.S. & Associates</title>
+  <meta name="description" content="Contact S.G.A.S. & Associates, Chartered Accountants in Kathmandu, for audit, tax and advisory services.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0d2a5c">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>Contact Us</h1>
+        <p class="crumbs"><a href="index.html">Home</a> / Contact</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <p class="eyebrow">Get in Touch</p>
+            <h2 class="section-title">We'd love to hear from you</h2>
+            <div class="info-card">
+              <div class="icon">📍</div>
+              <div><h4>Head Office</h4><p data-firm="address"></p></div>
+            </div>
+            <div class="info-card">
+              <div class="icon">🏢</div>
+              <div><h4>Branch Office</h4><p data-firm="branch"></p></div>
+            </div>
+            <div class="info-card">
+              <div class="icon">📞</div>
+              <div><h4>Call Us</h4><a href="tel:+9779861299001" data-firm="phone"></a><a href="tel:+9779800890163" data-firm="phone2"></a></div>
+            </div>
+            <div class="info-card">
+              <div class="icon">💬</div>
+              <div><h4>WhatsApp</h4><a href="https://wa.me/9779861299001" target="_blank" rel="noopener" data-firm="whatsapp">Chat on WhatsApp</a></div>
+            </div>
+            <div class="info-card">
+              <div class="icon">✉️</div>
+              <div><h4>Email Us</h4><a href="mailto:sgasandassociates@gmail.com" data-firm="email"></a></div>
+            </div>
+            <div class="info-card">
+              <div class="icon">🕘</div>
+              <div><h4>Office Hours</h4><p data-firm="hours"></p></div>
+            </div>
+          </div>
+
+          <form class="form-card" id="contactForm">
+            <h3>Send us a message</h3>
+            <p>Fill in the form and press Send. Your email app will open with the message ready to send.</p>
+            <div class="form-row">
+              <div class="field"><label for="cName">Your Name</label><input id="cName" required></div>
+              <div class="field"><label for="cPhone">Phone</label><input id="cPhone" type="tel"></div>
+            </div>
+            <div class="field">
+              <label for="cService">Service Needed</label>
+              <select id="cService">
+                <option>Statutory / Internal Audit</option>
+                <option>Tax Advisory &amp; Compliance</option>
+                <option>Accounting &amp; NFRS Reporting</option>
+                <option>Company Registration</option>
+                <option>IPO Support</option>
+                <option>Business Advisory</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field"><label for="cMsg">Message</label><textarea id="cMsg" rows="5" required></textarea></div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+
+        <iframe class="map" title="Head office location map – Shanti Binayak Marg, Baneshwor, Kathmandu" loading="lazy"
+          src="https://www.google.com/maps?q=Shanti+Binayak+Marg,+Baneshwor,+Kathmandu&output=embed"></iframe>
+        <p class="center" style="margin-top:14px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Shanti+Binayak+Marg%2C+Baneshwor%2C+Kathmandu" target="_blank" rel="noopener" class="btn btn-primary">Open in Google Maps</a></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/site.js"></script>
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("cName").value.trim();
+      const phone = document.getElementById("cPhone").value.trim();
+      const service = document.getElementById("cService").value;
+      const msg = document.getElementById("cMsg").value.trim();
+      const subject = `Website enquiry: ${service}`;
+      const body = `Name: ${name}\nPhone: ${phone}\nService: ${service}\n\n${msg}`;
+      window.location.href = `mailto:${FIRM.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  </script>
+</body>
+</html>
