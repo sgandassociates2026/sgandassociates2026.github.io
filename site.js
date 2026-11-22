@@ -19,23 +19,23 @@ const FIRM = {
 };
 
 const PAGES = [
-  { href: "index.html", label: "Home" },
-  { href: "about.html", label: "About" },
-  { href: "services.html", label: "Services" },
-  { href: "tools.html", label: "Tools", children: [
+  { href: "/", label: "Home" },
+  { href: "about", label: "About" },
+  { href: "services", label: "Services" },
+  { href: "tools", label: "Tools", children: [
     { href: "https://ird.gov.np/pan-search/", label: "PAN Search", ext: true },
     { href: "https://ird.gov.np/tax-clearance/", label: "Tax Clearance Search", ext: true },
     { href: "https://ird.gov.np/category/taxrateincentives/", label: "Tax Rates & Exemptions", ext: true },
-    { href: "tax-calculator.html", label: "Income Tax Calculator" }
+    { href: "tax-calculator", label: "Income Tax Calculator" }
   ] },
-  { href: "articles.html", label: "Articles" },
-  { href: "faq.html", label: "FAQs" },
-  { href: "contact.html", label: "Contact Us" }
+  { href: "articles", label: "Articles" },
+  { href: "faq", label: "FAQs" },
+  { href: "contact", label: "Contact Us" }
 ];
 
 (function () {
   const current = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
-  const isActive = (href) => href.replace(/\.html$/, "") === current;
+  const isActive = (href) => ((href.split("/").pop() || "index").replace(/\.html$/, "")) === current;
 
   const nameHtml = FIRM.name.replace("&", "<em>&amp;</em>");
   const header = `
@@ -51,7 +51,7 @@ const PAGES = [
   </div>
   <header class="nav">
     <div class="container nav-inner">
-      <a href="index.html" class="brand" aria-label="${FIRM.name} home">
+      <a href="/" class="brand" aria-label="${FIRM.name} home">
         <img src="logo.png" alt="S.G.A.S. logo" width="684" height="250">
         <span class="brand-text"><strong>${nameHtml}</strong><small>${FIRM.tagline}</small><span>Firm No. <b>${FIRM.firmNo}</b></span></span>
       </a>
@@ -75,7 +75,7 @@ const PAGES = [
   <footer class="footer">
     <div class="container footer-grid">
       <div>
-        <a href="index.html" class="footer-logo"><img src="logo.png" alt="S.G.A.S. logo" width="684" height="250"></a>
+        <a href="/" class="footer-logo"><img src="logo.png" alt="S.G.A.S. logo" width="684" height="250"></a>
         <h4>${FIRM.name}</h4>
         <p>${FIRM.tagline} · ICAN Firm No. ${FIRM.firmNo} · VAT No. ${FIRM.vatNo}</p>
         <p style="margin-top:10px">Audit, assurance, tax and advisory services to businesses, NGOs and INGOs across Nepal, with a focus on accuracy, integrity and practical advice.</p>

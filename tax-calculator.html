@@ -19,7 +19,7 @@
     <section class="page-banner">
       <div class="container">
         <h1>Income Tax Calculator</h1>
-        <p class="crumbs"><a href="index.html">Home</a> / Tax Calculator</p>
+        <p class="crumbs"><a href="/">Home</a> / Tax Calculator</p>
       </div>
     </section>
 
@@ -74,7 +74,7 @@
               <div class="field">
                 <label for="house">Private Building Insurance</label>
                 <input type="number" id="house" min="0" placeholder="0" inputmode="numeric">
-                <small>Max Rs 5,000</small>
+                <small id="houseMax">Max Rs 10,000</small>
               </div>
             </div>
 
@@ -99,7 +99,7 @@
             <div class="summary-row total"><span>Annual tax</span><span id="rTotal">Rs 0</span></div>
             <div class="summary-row"><span>Monthly (÷12)</span><span id="rMonthly">Rs 0</span></div>
             <p class="disclaimer" id="fyNote"></p>
-            <p class="disclaimer">*This is an estimate only (अनुमानित गणना). Actual liability depends on your full facts. <a href="contact.html">Contact us</a> for an exact computation.</p>
+            <p class="disclaimer">*This is an estimate only (अनुमानित गणना). Actual liability depends on your full facts. <a href="contact">Contact us</a> for an exact computation.</p>
           </aside>
         </div>
       </div>
@@ -107,7 +107,7 @@
   </main>
 
   <div id="site-footer"></div>
-  <script src="site.js?v=4"></script>
+  <script src="site.js?v=5"></script>
   <script>
     /* =========================================================
        TAX SLABS – update these when the Finance Act changes.
@@ -116,11 +116,13 @@
     const TAX_YEARS = {
       "2083/84": {
         note: "FY 2083/84 slabs as published after the Budget 2083/84 – please verify with the Finance Act / IRD before relying on them.",
+        houseMax: 10000,
         single: [[1000000, 0.01], [500000, 0.10], [1000000, 0.20], [1500000, 0.27], [Infinity, 0.29]],
         couple: [[1000000, 0.01], [500000, 0.10], [1000000, 0.20], [1500000, 0.27], [Infinity, 0.29]]
       },
       "2082/83": {
         note: "FY 2082/83 slabs as per Finance Act 2082.",
+        houseMax: 5000,
         single: [[500000, 0.01], [200000, 0.10], [300000, 0.20], [1000000, 0.30], [3000000, 0.36], [Infinity, 0.39]],
         couple: [[600000, 0.01], [200000, 0.10], [300000, 0.20], [900000, 0.30], [3000000, 0.36], [Infinity, 0.39]]
       }
@@ -140,7 +142,7 @@
       const retire = Math.min(num("retire"), income / 3, 500000);
       const life = Math.min(num("life"), 40000);
       const health = Math.min(num("health"), 20000);
-      const house = Math.min(num("house"), 5000);
+      const house = Math.min(num("house"), fy.houseMax);
       const deductions = Math.min(income, retire + life + health + house);
       const taxable = Math.max(0, income - deductions);
 
@@ -173,6 +175,7 @@
       $("rTotal").textContent = rs(total);
       $("rMonthly").textContent = rs(total / 12);
       $("fyNote").textContent = fy.note;
+      $("houseMax").textContent = "Max " + rs(fy.houseMax);
     }
 
     $("calcBtn").addEventListener("click", calculate);
