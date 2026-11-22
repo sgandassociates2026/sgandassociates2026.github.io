@@ -330,8 +330,8 @@ body::before { content: ""; position: fixed; left: 0; top: 0; bottom: 0; width: 
 .lx-partner { text-align: center; }
 .lx-photo { position: relative; aspect-ratio: 4/5; overflow: hidden; margin-bottom: 26px; }
 .lx-photo::after { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(255,255,255,.5); pointer-events: none; }
-.lx-photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: filter .5s, transform .8s; }
-.lx-partner:hover .lx-photo img { filter: grayscale(0); transform: scale(1.03); }
+.lx-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+.lx-partner:hover .lx-photo img { transform: scale(1.03); }
 .lx-role { text-transform: uppercase; letter-spacing: .28em; font-size: 11px; font-weight: 600; color: #9a7a3c; }
 .lx-partner h3, .lx-office h3 { font-family: var(--display); font-weight: 600; font-size: 30px; color: var(--ink-deep); margin: 6px 0 4px; }
 .lx-focus { color: var(--muted); font-size: 14px; }
@@ -431,8 +431,7 @@ body::before { content: ""; position: fixed; left: 0; top: 0; bottom: 0; width: 
 /* Partners (About page) */
 .lux .team { gap: 56px; }
 .lux .member { border: 0; border-radius: 0; padding: 0; width: 340px; background: transparent; }
-.lux .member .avatar { width: 100%; height: auto; aspect-ratio: 4/5; border-radius: 0; border: 0; box-shadow: none; margin: 0 0 26px; filter: grayscale(1); transition: filter .5s; }
-.lux .member:hover .avatar { filter: none; }
+.lux .member .avatar { width: 100%; height: auto; aspect-ratio: 4/5; border-radius: 0; border: 0; box-shadow: none; margin: 0 0 26px; }
 .lux .member .role { color: #9a7a3c; letter-spacing: .28em; font-size: 11px; font-weight: 600; }
 .lux .member h3 { font-family: var(--display); font-weight: 600; font-size: 30px; color: var(--ink-deep); }
 .lux .member .tag { background: transparent; border: 1px solid var(--gold); color: var(--ink-deep); border-radius: 0; letter-spacing: .08em; }
