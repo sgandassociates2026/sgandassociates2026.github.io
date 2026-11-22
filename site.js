@@ -22,7 +22,12 @@ const PAGES = [
   { href: "index.html", label: "Home" },
   { href: "about.html", label: "About" },
   { href: "services.html", label: "Services" },
-  { href: "tax-calculator.html", label: "Tax Calculator" },
+  { href: "tools.html", label: "Tools", children: [
+    { href: "https://ird.gov.np/pan-search/", label: "PAN Search", ext: true },
+    { href: "https://ird.gov.np/tax-clearance/", label: "Tax Clearance Search", ext: true },
+    { href: "https://ird.gov.np/category/taxrateincentives/", label: "Tax Rates & Exemptions", ext: true },
+    { href: "tax-calculator.html", label: "Income Tax Calculator" }
+  ] },
   { href: "articles.html", label: "Articles" },
   { href: "faq.html", label: "FAQs" },
   { href: "contact.html", label: "Contact Us" }
@@ -54,7 +59,13 @@ const PAGES = [
         <span></span><span></span><span></span>
       </button>
       <nav id="nav-links" class="nav-links" aria-label="Main menu">
-        ${PAGES.map(p => `<a href="${p.href}"${isActive(p.href) ? ' class="active" aria-current="page"' : ""}>${p.label}</a>`).join("")}
+        ${PAGES.map(p => {
+          const active = isActive(p.href) || (p.children || []).some(c => isActive(c.href));
+          const link = `<a href="${p.href}"${active ? ' class="active" aria-current="page"' : ""}>${p.label}</a>`;
+          if (!p.children) return link;
+          const items = p.children.map(c => `<a href="${c.href}"${c.ext ? ' target="_blank" rel="noopener"' : ""}>${c.label.replace("&", "&amp;")}${c.ext ? " ↗" : ""}</a>`).join("");
+          return `<div class="nav-drop">${link}<div class="drop">${items}</div></div>`;
+        }).join("")}
       </nav>
     </div>
     <div class="hrule" aria-hidden="true"><i></i><i></i><i></i></div>
