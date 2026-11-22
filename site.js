@@ -8,7 +8,7 @@ const FIRM = {
   firmNo: "1589",               // ICAN Firm Registration No.
   vatNo: "625295425",
   address: "Shanti Binayak Marg, Baneshwor, Kathmandu, Nepal",
-  branch: "Janakpur, Nepal",
+  branch: "Kadam Chowk, Janakpurdham-2, Dhanusha, Madhesh Province, Nepal",
   phone: "+977 9861299001",     // also WhatsApp
   phoneLink: "+9779861299001",
   phone2: "+977 9800890163",
@@ -47,7 +47,7 @@ const PAGES = [
   <header class="nav">
     <div class="container nav-inner">
       <a href="index.html" class="brand" aria-label="${FIRM.name} home">
-        <img src="img/logo.png" alt="S.G.A.S. logo" width="684" height="250">
+        <img src="logo.png" alt="S.G.A.S. logo" width="684" height="250">
         <span class="brand-text"><strong>${nameHtml}</strong><small>${FIRM.tagline}</small><span>Firm No. <b>${FIRM.firmNo}</b></span></span>
       </a>
       <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
@@ -64,7 +64,7 @@ const PAGES = [
   <footer class="footer">
     <div class="container footer-grid">
       <div>
-        <a href="index.html" class="footer-logo"><img src="img/logo.png" alt="S.G.A.S. logo" width="684" height="250"></a>
+        <a href="index.html" class="footer-logo"><img src="logo.png" alt="S.G.A.S. logo" width="684" height="250"></a>
         <h4>${FIRM.name}</h4>
         <p>${FIRM.tagline} · ICAN Firm No. ${FIRM.firmNo} · VAT No. ${FIRM.vatNo}</p>
         <p style="margin-top:10px">Audit, assurance, tax and advisory services to businesses, NGOs and INGOs across Nepal, with a focus on accuracy, integrity and practical advice.</p>
