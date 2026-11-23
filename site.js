@@ -28,6 +28,7 @@ const PAGES = [
     { href: "https://ird.gov.np/category/taxrateincentives/", label: "Tax Rates & Exemptions", ext: true },
     { href: "tax-calculator", label: "Income Tax Calculator" }
   ] },
+  { href: "projects", label: "Projects" },
   { href: "articles", label: "Articles" },
   { href: "faq", label: "FAQs" },
   { href: "contact", label: "Contact Us" }

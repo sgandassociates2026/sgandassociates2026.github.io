@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | S.G.A.S. & Associates</title>
+  <meta name="description" content="Sample projects and work by S.G.A.S. & Associates: bookkeeping, dashboards, audit and tax work.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Libre+Baskerville:wght@400;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#071833">
+  <link rel="stylesheet" href="style.css?v=5">
+  <style>
+    .project-card { padding: 0; overflow: hidden; }
+    .project-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--line); }
+    .project-card .body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+  </style>
+</head>
+<body class="lux">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>Projects</h1>
+        <p class="crumbs"><a href="/">Home</a> / Projects</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="grid-3" id="project-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script>
+  /* ============================================================
+     ADD A PROJECT: copy one { ... } block below, paste it at the top
+     of the list, and change the text. Upload the image into a
+     "projects" folder on GitHub and put its name in "image".
+     "image" and "link" are optional; leave them "" if you have none.
+     ============================================================ */
+  const PROJECTS = [
+    {
+      "title": "Accounts Payable & Receivable Management – QuickBooks & Xero",
+      "category": "Accounts Payable",
+      "description": "One month of AP/AR work for a small building supply business (sample data). I entered 19 bills and credits with approval status, built a weekly payment run that paid 7 bills on time and saved $116 in early-pay discounts, and reconciled a vendor statement to $0.00 difference. On the AR side I applied every customer payment, aged $52,061 of receivables by customer, and kept a collections list with follow-up notes. The owner got a short report with DSO, DPO, ageing, cash in/out for the next 30 days and open questions.",
+      "image": "projects/ap-ar-management.png",
+      "link": "projects/ap-ar-management.pdf"
+    },
+    {
+      "title": "High-Volume AP – 3-Way Match, Duplicate Detection, Payment Run (Excel)",
+      "category": "Accounts Payable Management",
+      "description": "An Excel AP control workbook for an auto parts distributor (sample data). 51 invoices from 8 vendors are matched to POs and goods received with XLOOKUP and SUMIFS. 39 auto-matched; 12 were held with the reason shown: 5 duplicates ($9,862, two with re-formatted invoice numbers), 3 price variances, 2 billed above quantity received and 2 freight bills with no PO. The weekly payment run pays only matched invoices that are due, takes $260 of early-payment discounts and ties to the AP aging. Works the same with exports from Acumatica, QuickBooks or Xero.",
+      "image": "projects/ap-automation-three-way-match.png",
+      "link": "projects/ap-automation-three-way-match.pdf"
+    },
+    {
+      "title": "Budget vs Actual Monthly Report – Variance Flags, Commentary, Forecast",
+      "category": "Budget Management",
+      "description": "A monthly management report for a two-clinic physical therapy practice (sample data). Choose a month and the Excel model fills in actual vs budget for the month and year to date, line by line. Big variances are flagged automatically and pull in a plain-English comment. October net income was $8,926 under budget, mostly from a therapist on leave (−7% visits). This was partly offset by a new self-pay package (+$3,790), while an early marketing campaign and an unbudgeted repair added cost. A full-year outlook combines YTD actuals with the remaining budget.",
+      "image": "projects/budget-vs-actual-report.png",
+      "link": "projects/budget-vs-actual-report.pdf"
+    },
+    {
+      "title": "13-Week Cash Flow Forecast – Scenarios, Buffer Alerts, LOC Planning",
+      "category": "Cash Flow Analysis",
+      "description": "A coffee roaster wanted to know if it could afford a $50,000 roaster before the holidays (sample data). I built a 13-week cash forecast in Excel from open AR by customer, open AP, the payroll calendar, rent, loan, sales tax and the roaster payments. A drop-down switches between base, downside and upside. Base case: cash never drops below the $25K buffer (low of $28,967 in week 7). Downside: a $22,244 line-of-credit draw is needed by week 11. Recommendation: buy the roaster, confirm the credit line first, and be ready to delay the second payment.",
+      "image": "projects/cash-flow-forecast-13-week.png",
+      "link": "projects/cash-flow-forecast-13-week.pdf"
+    },
+    {
+      "title": "Catch-Up Bookkeeping – 12 Months Categorised, Reconciled, Lender-Ready",
+      "category": "Bookkeeping",
+      "description": "A tutoring business had not touched its books for 12 months and needed them for an SBA loan review (sample data). I categorised all 247 bank transactions: 16 payee rules coded 238, and the 9 unknown items went to the owner in one list and were booked from the answers. All 12 months are reconciled to the bank statements with a $0.00 difference, and a monthly P&L shows $263K income and $25.5K net income. Along the way I found 1099 contractors, a laptop to capitalise and a personal purchase moved to owner draws.",
+      "image": "projects/catch-up-bookkeeping.png",
+      "link": "projects/catch-up-bookkeeping.pdf"
+    },
+    {
+      "title": "E-commerce Payout Reconciliation – Shopify, Amazon, PayPal & Stripe",
+      "category": "Bookkeeping",
+      "description": "One month of payout reconciliation for an online home goods store (sample data). A payout is not a sale, so I split all 10 Shopify, Amazon, PayPal and Stripe payouts into sales, discounts, refunds, fees, ads, sales tax and reserves, matched each one to a bank deposit, and flagged timing differences and one unmatched item. I posted one balanced journal entry per payout for QuickBooks or Xero, brought every clearing account to $0.00, and built a P&L by channel. The owner got a short report showing that fees and ads took 19% of sales, plus a list of open questions.",
+      "image": "projects/ecommerce-payout-reconciliation.png",
+      "link": "projects/ecommerce-payout-reconciliation.pdf"
+    },
+    {
+      "title": "Inventory & COGS Reconciliation – Landed Cost, Shopify + Amazon FBA",
+      "category": "Inventory Management",
+      "description": "A quarterly inventory review for a candle brand selling on Shopify and Amazon FBA (sample data). I allocated $7,045 of freight and duty to 8 SKUs as landed cost, which had been expensed. I recalculated COGS at weighted average cost: QuickBooks was using old standard costs and understated COGS by $10,518. I rolled units forward against the warehouse and FBA counts, found 43 units of shrinkage and 51 damaged, and booked three entries so the GL matches the count to the cent. Margin by channel shows Amazon at 43.8% vs Shopify at 70.6%.",
+      "image": "projects/inventory-cogs-reconciliation.png",
+      "link": "projects/inventory-cogs-reconciliation.pdf"
+    },
+    {
+      "title": "Month-End Close & Financial Statements – Accruals, Recs, 3 Statements",
+      "category": "Financial Statements",
+      "description": "A full month-end close for a kitchen equipment dealer (sample data). I worked a 15-step close checklist, posted 8 adjusting entries (accruals, prepayments, depreciation, deferred revenue, payroll and an inventory count) and reconciled cash, AR, prepaids, fixed assets, accruals and the loan to $0.00. From the adjusted trial balance I prepared a linked income statement vs budget, balance sheet and indirect cash flow that all tie, plus key ratios and owner commentary. The close showed the raw books overstated monthly profit by $23,396.",
+      "image": "projects/month-end-close.png",
+      "link": "projects/month-end-close.pdf"
+    },
+    {
+      "title": "Monthly Bookkeeping & Month-End Close – QuickBooks & Xero",
+      "category": "Bookkeeping",
+      "description": "One month of ongoing bookkeeping for a small coffee business (sample data). I coded 53 bank, card, invoice and bill transactions, reconciled the bank and credit card to a $0.00 difference, and posted month-end journals for fees, sales tax, depreciation and stock. The owner received a P&L vs last month and budget, a Balance Sheet that balances, AR and AP ageing, a list of open questions, and a short report explaining what changed and what to follow up.",
+      "image": "projects/monthly-bookkeeping.png",
+      "link": "projects/monthly-bookkeeping.pdf"
+    },
+    {
+      "title": "Payroll Processing & Reconciliation – Gross to Net, Taxes, 401(k), GL",
+      "category": "Payroll Accounting",
+      "description": "A month of semi-monthly payroll for a 12-person dental practice (sample data). I recalculated gross to net for every employee (overtime, 401(k), pre-tax health, federal, FICA, state, FUTA/SUTA wage bases) and agreed it to the provider register to the cent. My pre-approval review caught 4 errors, including a duplicated timesheet worth $2,236. I posted one balanced journal entry per run, matched every bank debit and reconciled all payroll liabilities to the GL. Total employer cost: $78,110 on $66,478 of gross pay.",
+      "image": "projects/payroll-processing.png",
+      "link": "projects/payroll-processing.pdf"
+    },
+    {
+      "title": "QuickBooks Online Cleanup & Reconciliation – 6 Months Caught Up",
+      "category": "QuickBooks Online",
+      "description": "Six months of messy QuickBooks Online books cleaned up for a small trade business (sample data). I categorised 312 uncategorised transactions, removed 18 duplicates, cleared 41 pending bank feed items and cut the chart of accounts from 64 to 47. Owner payments were moved to Drawings, 14 bank rules were set up, and 12 bank and credit card reconciliations were completed at a $0.00 difference. The client received a clean P&L, Balance Sheet and a short cleanup report listing the open items to review.",
+      "image": "projects/quickbooks-cleanup.png",
+      "link": "projects/quickbooks-cleanup.pdf"
+    },
+    {
+      "title": "Sales Tax Compliance – Nexus Tracking, Multi-State Returns, GL Rec",
+      "category": "Sales Tax",
+      "description": "A quarterly sales tax review for a Texas outdoor retailer selling online in 5 states (sample data). I compared tax due with tax collected by state and month, prepared 13 returns (all on time, $232 of discounts claimed) and reconciled sales tax payable in QuickBooks to the returns with two adjusting entries. The review found $903 under-collected in Washington from a missing local rate, an unregistered Georgia nexus and two missing exemption certificates: $2,416 of exposure flagged with clear next steps.",
+      "image": "projects/sales-tax-compliance.png",
+      "link": "projects/sales-tax-compliance.pdf"
+    },
+    {
+      "title": "QuickBooks to Xero Migration – COA Mapping, Conversion Balances, Setup",
+      "category": "Xero",
+      "description": "Moved a California interiors business from QuickBooks Desktop to Xero at its 30 June year end (sample data). I cleaned up the chart of accounts (25 legacy accounts became 19: 6 merged, 4 archived), built the conversion balances from the trial balance, imported 14 open invoices and bills, and reconciled the bank at cut-off. My validation sheet caught two import errors ($1,700 on AR, $300 petty cash) that were fixed before sign-off. I then set up bank feeds, bank rules, sales tax, tracking and user roles.",
+      "image": "projects/xero-migration-setup.png",
+      "link": "projects/xero-migration-setup.pdf"
+    },
+    {
+      "title": "Daily Bookkeeping & Cash Dashboard – Excel",
+      "category": "Bookkeeping",
+      "description": "A daily bookkeeping and cash dashboard in Excel (sample data): bank transactions auto-categorised by rules, daily bank reconciliation, daily P&L and cash position, hourly sales, receivables ageing and auto-generated daily notes, all summarised on one dashboard with charts.",
+      "image": "projects/daily-bookkeeping-cash-dashboard.png",
+      "link": ""
+    }
+  ];
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  document.getElementById("project-list").innerHTML = PROJECTS.map(p => `
+    <article class="card article-card project-card">
+      ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy">` : ""}
+      <div class="body">
+        <p class="meta">${esc(p.category)}</p>
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.description)}</p>
+        ${p.link ? `<a href="${esc(p.link)}" class="more" target="_blank" rel="noopener">View sample report →</a>` : ""}
+      </div>
+    </article>`).join("");
+  </script>
+  <script src="site.js?v=5"></script>
+</body>
+</html>
