@@ -7,7 +7,7 @@ const FIRM = {
   tagline: "Chartered Accountants",
   firmNo: "1589",               // ICAN Firm Registration No.
   vatNo: "625295425",
-  address: "Shanti Binayak Marg, Baneshwor, Kathmandu, Nepal",
+  address: "Sahabhagita Marg, Baneshwor, Kathmandu, Nepal",
   branch: "Kadam Chowk, Janakpurdham-2, Dhanusha, Madhesh Province, Nepal",
   phone: "+977 9861299001",     // also WhatsApp
   phoneLink: "+9779861299001",
